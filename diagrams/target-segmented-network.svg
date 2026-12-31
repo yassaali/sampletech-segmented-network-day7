@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">SampleTech target segmented network</title>
+  <desc id="desc">Staff laptops, the file server, guest phones, and the printer and smart TV are in four separate zones. All inter-zone paths pass through a default-deny policy firewall. Remote staff use an MFA-protected VPN and can reach only the SMB file service.</desc>
+  <defs>
+    <style>
+      .title{font:700 29px Arial,sans-serif;fill:#102a43}.sub{font:16px Arial,sans-serif;fill:#486581}
+      .zone{stroke-width:3;rx:18}.staff{fill:#e3fcef;stroke:#2f855a}.server{fill:#e6f0ff;stroke:#3267a8}
+      .guest{fill:#fff5e6;stroke:#d9822b}.iot{fill:#f4eaff;stroke:#815ac0}
+      .head{font:700 20px Arial,sans-serif;fill:#102a43}.label{font:16px Arial,sans-serif;fill:#243b53}.small{font:14px Arial,sans-serif;fill:#486581}
+      .fw{fill:#102a43;stroke:#102a43;stroke-width:2;rx:14}.fwtext{font:700 18px Arial,sans-serif;fill:#fff}.fwsub{font:14px Arial,sans-serif;fill:#d9e2ec}
+      .route{stroke:#829ab1;stroke-width:3;fill:none}.vpn{stroke:#3267a8;stroke-width:4;fill:none;marker-end:url(#blue)}
+      .internet{fill:#fff;stroke:#486581;stroke-width:2;rx:13}.boundary{stroke:#9fb3c8;stroke-width:2;stroke-dasharray:8 7;fill:none}
+      .allowbox{fill:#fff;stroke:#b8c7d5;stroke-width:2;rx:12}
+    </style>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3267a8"/></marker>
+  </defs>
+  <rect width="1200" height="900" fill="#f5f8fa"/>
+  <text x="52" y="58" class="title">SampleTech — Target Segmented Network</text>
+  <text x="52" y="88" class="sub">Four office zones · inter-zone default deny · named business flows only</text>
+  <rect x="52" y="120" width="1096" height="510" class="boundary" rx="22"/>
+  <text x="76" y="151" class="small">OFFICE NETWORK — separate routed zones; all inter-zone paths traverse policy enforcement</text>
+  <rect x="90" y="190" width="360" height="145" class="zone staff"/>
+  <text x="270" y="230" text-anchor="middle" class="head">Staff Devices</text>
+  <text x="270" y="262" text-anchor="middle" class="label">25 laptops</text>
+  <text x="270" y="301" text-anchor="middle" class="small">File access and printing only as permitted</text>
+  <rect x="750" y="190" width="360" height="145" class="zone server"/>
+  <text x="930" y="230" text-anchor="middle" class="head">Servers</text>
+  <text x="930" y="262" text-anchor="middle" class="label">File server</text>
+  <text x="930" y="301" text-anchor="middle" class="small">Staff / VPN file-service access only</text>
+  <rect x="90" y="505" width="360" height="115" class="zone guest"/>
+  <text x="270" y="544" text-anchor="middle" class="head">Guests</text>
+  <text x="270" y="576" text-anchor="middle" class="label">Guest phones · DNS and web internet only</text>
+  <rect x="750" y="505" width="360" height="115" class="zone iot"/>
+  <text x="930" y="544" text-anchor="middle" class="head">IoT / Office Peripherals</text>
+  <text x="930" y="576" text-anchor="middle" class="label">Printer · Meeting-room smart TV</text>
+  <path d="M450 260 H480 V395 H500" class="route"/>
+  <path d="M750 260 H720 V395 H700" class="route"/>
+  <path d="M450 560 H480 V445 H500" class="route"/>
+  <path d="M750 560 H720 V445 H700" class="route"/>
+  <rect x="500" y="380" width="200" height="80" class="fw"/>
+  <text x="600" y="414" text-anchor="middle" class="fwtext">Policy firewall</text>
+  <text x="600" y="438" text-anchor="middle" class="fwsub">deny by default</text>
+  <path d="M700 420 H975" class="route"/>
+  <rect x="975" y="375" width="145" height="90" class="internet"/>
+  <text x="1047" y="412" text-anchor="middle" class="head">Internet</text>
+  <text x="1047" y="439" text-anchor="middle" class="small">No inbound</text>
+  <rect x="90" y="645" width="1020" height="105" class="allowbox"/>
+  <text x="115" y="678" class="head">Permitted business flows</text>
+  <text x="115" y="708" class="label">Staff → Server: SMB/TCP 445 · Staff → Printer: IPP/TCP 631</text>
+  <text x="115" y="733" class="label">Guests → Internet: DNS, HTTP/HTTPS · Server → verified OS/security updates only if required</text>
+  <rect x="90" y="785" width="260" height="78" class="internet"/>
+  <text x="220" y="818" text-anchor="middle" class="head">Remote staff</text>
+  <text x="220" y="844" text-anchor="middle" class="small">Authorized devices</text>
+  <rect x="420" y="785" width="300" height="78" class="fw"/>
+  <text x="570" y="818" text-anchor="middle" class="fwtext">Business VPN gateway</text>
+  <text x="570" y="844" text-anchor="middle" class="fwsub">MFA · restricted policy</text>
+  <path d="M350 824 H420" class="vpn"/>
+  <path d="M570 785 V765 H70 V420 H500" class="vpn"/>
+  <text x="744" y="813" class="small">VPN → file server: SMB/TCP 445 only</text>
+  <text x="744" y="840" class="small">No VPN access to staff, guest, or IoT zones.</text>
+  <text x="52" y="887" class="small">Permit stateful replies only for allowed sessions; block unsolicited inbound connections.</text>
+</svg>
